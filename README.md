@@ -11,7 +11,7 @@ Sección: EC-B
 - Marvin Francisco Jiménez
 - Ivan Fierro
 - Marisabel Condo
--
+- Lizeth Guerrero
 
 ---
 
