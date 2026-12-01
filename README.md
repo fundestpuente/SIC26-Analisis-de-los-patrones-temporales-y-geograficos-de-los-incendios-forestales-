@@ -1,23 +1,24 @@
-# Titulo  
-Sub titulo
-
+# Análisis de los patrones temporales y geográficos de los incendios forestales en el Ecuador 
+Exploración y visualización de datos para apoyar la planificación preventiva y la gestión territorial.
 Curso: Samsung Innovation Campus – Módulo de Python (Ecuador 2026)  
-Sección: EC...
+Sección: EC-B
 
 
 ---
 
 ## 👥 Integrantes del Grupo
--
--
--
--
+- María Fernanda Santillán
+- Marvin Francisco Jiménez
+- Ivan Fierro
+- Marisabel Condo
 -
 
 ---
 
 ## 📝 Descripción del Proyecto
+Este proyecto utiliza Python para analizar la distribución temporal y geográfica de los incendios forestales en Ecuador mediante datos oficiales de eventos y superficie afectada, complementados con detecciones satelitales de focos de calor.
 
+Se busca identificar los meses con mayor concentración de registros, comparar las provincias según su frecuencia y superficie afectada, y explorar los cambios históricos mediante gráficos y mapas.
 
 ---
 
@@ -78,3 +79,7 @@ ANÁLISIS Y VISUALIZACIÓN DE LA CALIDAD DEL AIRE/
 ---
 
 ## 🌱 Impacto del Proyecto
+El proyecto busca generar información comprensible sobre las temporadas y los territorios con mayor concentración de incendios reportados y afectación registrada.
+
+Sus resultados pueden apoyar a cuerpos de bomberos, gobiernos locales, administradores de áreas de conservación y empresas con actividades rurales en la planificación de campañas preventivas, la revisión de zonas prioritarias y la preparación de recursos.
+El alcance es descriptivo: ofrece evidencia histórica para apoyar decisiones
