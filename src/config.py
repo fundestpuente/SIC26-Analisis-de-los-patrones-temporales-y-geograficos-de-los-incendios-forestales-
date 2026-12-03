@@ -38,6 +38,15 @@ CRS_GEOGRAFICO = "EPSG:4326"
 CRS_AREA = "EPSG:6933"
 
 # ------------------------------------------------------------------
+# Regla de cobertura (contrato, sección 6: decisión pendiente del equipo)
+# ------------------------------------------------------------------
+# Porcentaje mínimo de área observable para que un mes provincial entre en
+# los resúmenes nacionales. None = regla todavía no acordada: se usan todos
+# los meses con dato (ponderados por su área observable) y los resúmenes
+# lo indican en la columna "regla_cobertura".
+COBERTURA_MINIMA_PCT: float | None = None
+
+# ------------------------------------------------------------------
 # Estilo de gráficos
 # ------------------------------------------------------------------
 AZUL_PRINCIPAL = "#0924A5"

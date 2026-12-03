@@ -1,6 +1,6 @@
 # Contrato de datos del proyecto
 
-Versión 0.1 (borrador para revisión del equipo) · 2026-12-03 · Mantiene: integración
+Versión 0.2 (borrador para revisión del equipo) · 2026-12-03 · Mantiene: integración
 
 Este documento define **cómo debe venir cada entrega** para que integración
 pueda unirla a la base nacional sin adivinar columnas, unidades ni
@@ -237,16 +237,23 @@ sigue funcionando y no se clasifica todo el fuego como forestal.
 
 1. Trabajar en una rama propia (`feature/lluvias-chirps`,
    `feature/contraste-oficial`, etc.) creada desde `main` actualizado.
-2. Antes de abrir el Pull Request, comprobar:
+2. Partir de la plantilla vacía de `docs/plantillas/` (mismo nombre de
+   archivo que la entrega) para respetar columnas y orden.
+3. Guardar la tabla en la ruta del contrato y comprobarla con:
+   ```bash
+   python -m src.pipeline_clima
+   ```
+   El comando indica si la entrega es válida o qué errores tiene.
+4. Antes de abrir el Pull Request, comprobar:
    - [ ] Claves únicas y dentro del período 2016–2025.
    - [ ] Las 24 provincias presentes, con `provincia_id` como texto.
    - [ ] Unidades en el nombre de las columnas.
    - [ ] Faltantes vacíos, no ceros.
    - [ ] Inventario e informe de calidad incluidos.
    - [ ] El código regenera la tabla desde cero.
-3. En el Pull Request, indicar período, provincias cubiertas, faltantes y
+5. En el Pull Request, indicar período, provincias cubiertas, faltantes y
    comprobaciones realizadas.
-4. Avisar a integración; si el esquema difiere de este contrato, se acuerda
+6. Avisar a integración; si el esquema difiere de este contrato, se acuerda
    un adaptador en lugar de modificar la tabla original.
 
 ## 6. Decisiones pendientes del equipo
@@ -264,3 +271,4 @@ sigue funcionando y no se clasifica todo el fuego como forestal.
 | Versión | Fecha | Cambio |
 | --- | --- | --- |
 | 0.1 | 2026-12-03 | Primer borrador: reglas comunes, entregas E1–E7, productos y agregación. |
+| 0.2 | 2026-12-03 | Plantillas en `docs/plantillas/` y validación con `python -m src.pipeline_clima`. |

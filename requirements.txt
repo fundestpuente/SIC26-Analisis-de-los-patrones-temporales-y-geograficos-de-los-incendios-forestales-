@@ -9,3 +9,6 @@ shapely>=2.0
 pyproj>=3.6
 matplotlib>=3.8
 seaborn>=0.13
+
+# Pruebas (python -m pytest)
+pytest>=8
