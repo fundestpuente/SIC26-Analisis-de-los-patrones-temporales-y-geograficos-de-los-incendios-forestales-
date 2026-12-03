@@ -1,0 +1,20 @@
+variable,tipo,unidad,descripcion,significado_vacio
+provincia_id,Texto,-,Código provincial de dos dígitos,Información no disponible o no aplicable
+provincia,Texto,-,Nombre de la provincia,Información no disponible o no aplicable
+anio,Entero,Año,Año de observación: 2016–2025,Información no disponible o no aplicable
+mes,Entero,Mes,Mes calendario UTC: 1–12,Información no disponible o no aplicable
+temperatura_media_c,Decimal,°C,Temperatura media del aire a 2 m,Información no disponible o no aplicable
+humedad_relativa_media_pct,Decimal,%,Humedad relativa media a 2 m derivada por hora,Información no disponible o no aplicable
+viento_velocidad_media_ms,Decimal,m/s,Velocidad escalar media del viento a 10 m,Información no disponible o no aplicable
+horas_esperadas,Entero,h,Número de horas del mes calendario,Información no disponible o no aplicable
+horas_fuente_disponibles,Entero,h,Número de imágenes horarias disponibles,Información no disponible o no aplicable
+area_provincia_km2,Decimal,km²,Superficie provincial de referencia,Información no disponible o no aplicable
+area_observable_km2,Decimal,km²,Superficie con datos horarios válidos completos,Información no disponible o no aplicable
+porcentaje_area_observable,Decimal,%,Proporción observable de la superficie provincial,Información no disponible o no aplicable
+estado_observacion,Texto,-,"Completo, parcial o sin_datos",Información no disponible o no aplicable
+calendario,Texto,-,Sistema temporal UTC,Información no disponible o no aplicable
+fuente,Texto,-,Copernicus/ECMWF,Información no disponible o no aplicable
+producto,Texto,-,ERA5-Land horario,Información no disponible o no aplicable
+ruta_acceso,Texto,-,Google Earth Engine,Información no disponible o no aplicable
+metodologia_id,Texto,-,Identificador de la metodología aplicada,Información no disponible o no aplicable
+inventario_id,Texto,-,Identificador del bloque mensual procesado,Información no disponible o no aplicable
