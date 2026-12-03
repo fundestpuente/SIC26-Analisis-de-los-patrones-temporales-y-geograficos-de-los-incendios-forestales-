@@ -1,0 +1,35 @@
+nombre_variante,nombre_normalizado,provincia_id,provincia
+Azuay,AZUAY,01,Azuay
+Bolívar,BOLIVAR,02,Bolívar
+Cañar,CANAR,03,Cañar
+Carchi,CARCHI,04,Carchi
+Cotopaxi,COTOPAXI,05,Cotopaxi
+Chimborazo,CHIMBORAZO,06,Chimborazo
+El Oro,EL ORO,07,El Oro
+Esmeraldas,ESMERALDAS,08,Esmeraldas
+Guayas,GUAYAS,09,Guayas
+Imbabura,IMBABURA,10,Imbabura
+Loja,LOJA,11,Loja
+Los Ríos,LOS RIOS,12,Los Ríos
+Manabí,MANABI,13,Manabí
+Morona Santiago,MORONA SANTIAGO,14,Morona Santiago
+Morona,MORONA,14,Morona Santiago
+Napo,NAPO,15,Napo
+Pastaza,PASTAZA,16,Pastaza
+Pichincha,PICHINCHA,17,Pichincha
+Tungurahua,TUNGURAHUA,18,Tungurahua
+Zamora Chinchipe,ZAMORA CHINCHIPE,19,Zamora Chinchipe
+Zamora,ZAMORA,19,Zamora Chinchipe
+Galápagos,GALAPAGOS,20,Galápagos
+Archipiélago de Colón,ARCHIPIELAGO DE COLON,20,Galápagos
+Archipielago de Galapagos,ARCHIPIELAGO DE GALAPAGOS,20,Galápagos
+Islas Galápagos,ISLAS GALAPAGOS,20,Galápagos
+Sucumbíos,SUCUMBIOS,21,Sucumbíos
+Orellana,ORELLANA,22,Orellana
+Santo Domingo de los Tsáchilas,SANTO DOMINGO DE LOS TSACHILAS,23,Santo Domingo de los Tsáchilas
+Santo Domingo,SANTO DOMINGO,23,Santo Domingo de los Tsáchilas
+Sto. Domingo de los Tsáchilas,STO DOMINGO DE LOS TSACHILAS,23,Santo Domingo de los Tsáchilas
+Sto. Domingo,STO DOMINGO,23,Santo Domingo de los Tsáchilas
+Santo Domingo Tsáchilas,SANTO DOMINGO TSACHILAS,23,Santo Domingo de los Tsáchilas
+Santa Elena,SANTA ELENA,24,Santa Elena
+Sta. Elena,STA ELENA,24,Santa Elena

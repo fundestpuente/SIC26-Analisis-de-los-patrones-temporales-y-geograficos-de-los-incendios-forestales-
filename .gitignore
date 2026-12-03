@@ -1,0 +1,28 @@
+# Entornos y cachés de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Credenciales y autenticación (Earth Engine, Google, Copernicus)
+.env
+*.env
+credentials*.json
+service-account*.json
+.config/
+.cdsapirc
+
+# Datos voluminosos: se registran en data/metadata/ y se guardan
+# en la ubicación compartida acordada, no en Git.
+*.tif
+*.tiff
+*.nc
+*.zip
+data/raw/climate/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

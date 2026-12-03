@@ -1,0 +1,11 @@
+# Dependencias del proyecto.
+# Versiones probadas el 2026-12-03 con Python 3.14 (Linux):
+#   pandas 3.1.2, geopandas 1.2.1, shapely 2.2.0, pyproj 3.8.0,
+#   matplotlib 3.11.2, seaborn 0.13.2
+# Los rangos permiten instalar también en Google Colab.
+pandas>=2.2
+geopandas>=1.0,<2
+shapely>=2.0
+pyproj>=3.6
+matplotlib>=3.8
+seaborn>=0.13

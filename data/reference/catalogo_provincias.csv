@@ -1,0 +1,25 @@
+provincia_id,provincia,iso_3166_2,region,superficie_km2,nombre_fuente,es_insular,metodo_superficie
+01,Azuay,EC-A,Sierra,8030.31,Azuay,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+02,Bolívar,EC-B,Sierra,3914.63,Bolívar,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+03,Cañar,EC-F,Sierra,3236.2,Cañar,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+04,Carchi,EC-C,Sierra,3723.87,Carchi,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+05,Cotopaxi,EC-X,Sierra,6016.25,Cotopaxi,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+06,Chimborazo,EC-H,Sierra,6471.38,Chimborazo,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+07,El Oro,EC-O,Costa,5793.1,El Oro,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+08,Esmeraldas,EC-E,Costa,15459.39,Esmeraldas,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+09,Guayas,EC-G,Costa,15653.66,Guayas,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+10,Imbabura,EC-I,Sierra,4786.85,Imbabura,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+11,Loja,EC-L,Sierra,10990.67,Loja,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+12,Los Ríos,EC-R,Costa,7207.23,Los Ríos,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+13,Manabí,EC-M,Costa,19368.83,Manabi,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+14,Morona Santiago,EC-S,Amazonía,24015.01,Morona Santiago,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+15,Napo,EC-N,Amazonía,12657.98,Napo,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+16,Pastaza,EC-Y,Amazonía,29928.94,Pastaza,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+17,Pichincha,EC-P,Sierra,9632.35,Pichincha,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+18,Tungurahua,EC-T,Sierra,3391.11,Tungurahua,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+19,Zamora Chinchipe,EC-Z,Amazonía,10428.93,Zamora Chinchipe,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+20,Galápagos,EC-W,Insular,7653.57,Galápagos,True,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+21,Sucumbíos,EC-U,Amazonía,18172.32,Sucumbios,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+22,Orellana,EC-D,Amazonía,21487.95,Orellana,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+23,Santo Domingo de los Tsáchilas,EC-SD,Costa,4118.62,Santo Domingo de los Tsáchilas,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
+24,Santa Elena,EC-SE,Costa,3811.91,Santa Elena,False,Área planimétrica en EPSG:6933 de los polígonos ECU-ADM1-780006; no es superficie oficial
