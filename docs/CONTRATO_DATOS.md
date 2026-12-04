@@ -1,6 +1,6 @@
 # Contrato de datos del proyecto
 
-Versión 0.2 (borrador para revisión del equipo) · 2026-12-03 · Mantiene: integración
+Versión 0.3 (borrador para revisión del equipo) · 2026-12-03 · Mantiene: integración
 
 Este documento define **cómo debe venir cada entrega** para que integración
 pueda unirla a la base nacional sin adivinar columnas, unidades ni
@@ -165,6 +165,28 @@ quemarse más de una vez.
 Los valores representan el territorio provincial (promedio ponderado por
 área), no un punto ni una estación.
 
+**Estado (2026-12-03): recibida y válida mediante adaptador.** El archivo
+original `data/processed/graphs/clima_provincia_mes.csv` (metodología
+`ERA5LAND_V1`) no se modifica; `adaptar_clima_era5` en
+`src/pipeline_clima.py` traduce:
+
+| Archivo original | Contrato |
+| --- | --- |
+| `humedad_relativa_media_pct` | `humedad_relativa_pct` |
+| `viento_velocidad_media_ms` | `viento_velocidad_ms` |
+| `metodologia_id` | `version` |
+| `porcentaje_area_observable` entre 100 y 100,5 | 100 (redondeo de bordes) |
+
+Comprobación cruzada: los promedios nacionales mensuales y anuales que
+calcula integración coinciden exactamente con
+`data/processed/graphs/clima_nacional_mes.csv` y `clima_nacional_anio.csv`.
+
+Observación para la responsable: Orellana (3,5–47 %), Pastaza (9–63 %) y
+Sucumbíos (15–63 %) tienen cobertura muy baja. Una causa posible, no
+comprobada, es la exclusión de horas con humedad relativa calculada > 100 %
+en aire saturado, combinada con la exigencia de todas las horas válidas del
+mes; si es así, la humedad de esas provincias estaría sesgada hacia abajo.
+
 ### E5. Lluvia y antecedentes (definida en `README_01_LLUVIAS`)
 
 - Archivos: `data/processed/lluvia_provincia_mes.csv` (2.880 filas) y
@@ -230,6 +252,7 @@ sigue funcionando y no se clasifica todo el fuego como forestal.
 | Área única anual | Desde E3; no se deduce sumando meses. |
 | Suma de áreas mensuales | Métrica distinta, etiquetada «suma de áreas mensuales». |
 | Lluvia, temperatura, humedad, viento | Promedio ponderado por área observable. No sumar milímetros ni promediar 24 valores sin pesos. |
+| Temperatura, humedad, viento anuales | Promedio de los 12 meses ponderado por días × área observable (equivale a promediar todas las horas-área). |
 | Cobertura nacional | Desde superficies observables y de referencia, no promediando porcentajes. |
 | Lluvia anual | Suma de acumulados mensuales completos; año incompleto identificado. |
 
@@ -272,3 +295,4 @@ sigue funcionando y no se clasifica todo el fuego como forestal.
 | --- | --- | --- |
 | 0.1 | 2026-12-03 | Primer borrador: reglas comunes, entregas E1–E7, productos y agregación. |
 | 0.2 | 2026-12-03 | Plantillas en `docs/plantillas/` y validación con `python -m src.pipeline_clima`. |
+| 0.3 | 2026-12-03 | E4 recibida con adaptador; regla anual de clima ponderada por días × área observable. |

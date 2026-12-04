@@ -11,8 +11,8 @@ Implementa las reglas de agregación del contrato (sección 4):
 - la cobertura nacional se calcula con superficies, no promediando
   porcentajes;
 - la lluvia anual suma los 12 acumulados mensuales y los promedios
-  climáticos anuales ponderan cada mes por su número de días; si falta
-  algún mes, el valor anual queda vacío.
+  climáticos anuales ponderan cada mes por días × área observable; si
+  falta algún mes, el valor anual queda vacío.
 
 Este módulo solo transforma tablas; no lee ni escribe archivos.
 """
@@ -252,14 +252,18 @@ def resumen_anual(
             fila["lluvia_meses_con_dato_n"] = int(meses["lluvia_mes_mm"].notna().sum())
             fila["lluvia_estado"] = _estado_anual(meses["lluvia_estado"])
 
+        # Cada mes pesa según su duración y su superficie observada
+        # (área × días): febrero pesa menos que enero y un mes con menos
+        # cobertura pesa menos. Equivale a promediar todas las horas-área.
+        if "clima_area_observable_km2" in meses.columns:
+            pesos_clima = meses["dias_mes"] * meses["clima_area_observable_km2"]
+        else:
+            pesos_clima = meses["dias_mes"]
         for variable in ("temperatura_media_c", "humedad_relativa_pct", "viento_velocidad_ms"):
             if variable not in meses.columns:
                 continue
             ok = completos_12 and meses[variable].notna().all()
-            # Cada mes pesa según sus días (febrero pesa menos que enero).
-            fila[variable] = (
-                media_ponderada(meses[variable], meses["dias_mes"]) if ok else np.nan
-            )
+            fila[variable] = media_ponderada(meses[variable], pesos_clima) if ok else np.nan
         if "clima_estado" in meses.columns:
             fila["clima_meses_con_dato_n"] = int(
                 meses["temperatura_media_c"].notna().sum()

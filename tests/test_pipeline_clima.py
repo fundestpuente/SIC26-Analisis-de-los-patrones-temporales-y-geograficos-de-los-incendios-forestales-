@@ -288,3 +288,64 @@ def test_firms_dias_sin_detecciones(catalogo):
     )
     firms.loc[0, "firms_dias_con_deteccion_n"] = 2
     assert "incoherentes" in errores_de(firms, catalogo, pc.FIRMS)
+
+
+# ------------------------------------------------------------------
+# Adaptadores
+# ------------------------------------------------------------------
+def clima_formato_era5(catalogo):
+    """Esquema de la entrega de María Fernanda (ERA5LAND_V1), valores ficticios."""
+    return pc.crear_malla(catalogo).assign(
+        temperatura_media_c=18.0,
+        humedad_relativa_media_pct=80.0,
+        viento_velocidad_media_ms=1.2,
+        area_observable_km2=100.0,
+        porcentaje_area_observable=100.01,
+        estado_observacion="completo",
+        fuente="Copernicus/ECMWF",
+        metodologia_id="ERA5LAND_V1",
+    )
+
+
+def test_adaptador_clima_traduce_al_contrato(catalogo):
+    adaptado, notas = pc.adaptar_clima_era5(clima_formato_era5(catalogo))
+    resultado = pc.validar_entrega(adaptado, pc.CLIMA, catalogo)
+    assert resultado.estado == "valida", resultado.errores
+    assert resultado.datos["humedad_relativa_pct"].eq(80).all()
+    assert resultado.datos["clima_version"].eq("ERA5LAND_V1").all()
+    assert any("recortados a 100" in n for n in notas)
+
+
+def test_adaptador_no_oculta_porcentajes_imposibles(catalogo):
+    entrega = clima_formato_era5(catalogo)
+    entrega.loc[0, "porcentaje_area_observable"] = 120
+    adaptado, _ = pc.adaptar_clima_era5(entrega)
+    assert "mayores que 100" in errores_de(adaptado, catalogo, pc.CLIMA)
+
+
+def test_ruta_del_contrato_tiene_prioridad_sobre_adaptador(tmp_path, monkeypatch, catalogo):
+    monkeypatch.setattr(pc.config, "RAIZ", tmp_path)
+    original = tmp_path / pc.ADAPTADORES["E4"].archivo
+    original.parent.mkdir(parents=True)
+    clima_formato_era5(catalogo).to_csv(original, index=False)
+
+    tabla, notas = pc.leer_entrega(pc.CLIMA)
+    assert "humedad_relativa_pct" in tabla.columns
+    assert "adaptador" in notas[0]
+
+    contrato = tmp_path / pc.CLIMA.archivo
+    adaptado, _ = pc.adaptar_clima_era5(clima_formato_era5(catalogo))
+    adaptado.assign(temperatura_media_c=25.0).to_csv(contrato, index=False)
+    tabla, notas = pc.leer_entrega(pc.CLIMA)
+    assert tabla["temperatura_media_c"].eq(25).all()
+    assert notas == []
+
+
+def test_entrega_real_de_clima_es_valida(catalogo):
+    adaptador = pc.ADAPTADORES["E4"]
+    if not adaptador.ruta.exists():
+        pytest.skip("La entrega de clima no está en el repositorio.")
+    tabla, _ = pc.leer_entrega(pc.CLIMA)
+    resultado = pc.validar_entrega(tabla, pc.CLIMA, catalogo)
+    assert resultado.estado == "valida", resultado.errores
+    assert len(resultado.datos) == 2880

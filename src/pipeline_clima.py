@@ -24,6 +24,7 @@ import argparse
 import calendar
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Callable
 
 import numpy as np
 import pandas as pd
@@ -233,21 +234,92 @@ class ResultadoValidacion:
     errores: list[str] = field(default_factory=list)
     duplicados: pd.DataFrame | None = None
     datos: pd.DataFrame | None = None  # entrega preparada para unir
+    notas: list[str] = field(default_factory=list)  # adaptadores aplicados, etc.
 
     def resumen(self) -> str:
         e = self.entrada
         linea = f"[{e.codigo}] {e.nombre}: {self.estado}"
         if self.estado != "no_entregada":
             linea += f" ({self.filas} filas)"
+        for nota in self.notas:
+            linea += f"\n      · {nota}"
         for error in self.errores:
             linea += f"\n      - {error}"
         return linea
 
 
-def leer_entrega(entrada: Entrada) -> pd.DataFrame | None:
-    if not entrada.ruta.exists():
-        return None
-    return pd.read_csv(entrada.ruta, dtype={"provincia_id": "string"})
+# ------------------------------------------------------------------
+# Adaptadores: entregas con otro esquema que se traducen al contrato
+# sin modificar el archivo original del responsable.
+# ------------------------------------------------------------------
+@dataclass(frozen=True)
+class Adaptador:
+    codigo: str  # entrega del contrato ("E4", ...)
+    archivo: str  # ruta del archivo original, relativa a la raíz
+    descripcion: str
+    funcion: Callable[[pd.DataFrame], tuple[pd.DataFrame, list[str]]]
+
+    @property
+    def ruta(self) -> Path:
+        return config.RAIZ / self.archivo
+
+
+def adaptar_clima_era5(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """Entrega de clima de María Fernanda (ERA5LAND_V1) -> contrato E4.
+
+    - humedad_relativa_media_pct -> humedad_relativa_pct
+    - viento_velocidad_media_ms  -> viento_velocidad_ms
+    - version <- metodologia_id (ERA5LAND_V1)
+    - porcentaje_area_observable entre 100 y 100,5 se recorta a 100: es
+      redondeo de los píxeles de borde (la misma tolerancia que usa su
+      informe de calidad). Valores mayores siguen siendo un error.
+    """
+    notas = []
+    adaptado = df.rename(
+        columns={
+            "humedad_relativa_media_pct": "humedad_relativa_pct",
+            "viento_velocidad_media_ms": "viento_velocidad_ms",
+        }
+    )
+    if "version" not in adaptado.columns and "metodologia_id" in adaptado.columns:
+        adaptado["version"] = adaptado["metodologia_id"]
+
+    porcentaje = pd.to_numeric(adaptado["porcentaje_area_observable"], errors="coerce")
+    redondeo = porcentaje.gt(100) & porcentaje.le(100.5)
+    if redondeo.any():
+        adaptado.loc[redondeo, "porcentaje_area_observable"] = 100.0
+        notas.append(
+            f"{int(redondeo.sum())} valores de porcentaje_area_observable entre 100 y "
+            "100,5 recortados a 100 (redondeo de bordes)."
+        )
+    return adaptado, notas
+
+
+ADAPTADORES = {
+    "E4": Adaptador(
+        codigo="E4",
+        archivo="data/processed/graphs/clima_provincia_mes.csv",
+        descripcion="clima ERA5-Land de María Fernanda (esquema ERA5LAND_V1)",
+        funcion=adaptar_clima_era5,
+    ),
+}
+
+
+def leer_entrega(entrada: Entrada) -> tuple[pd.DataFrame | None, list[str]]:
+    """Lee la entrega desde la ruta del contrato o, si no existe, mediante su adaptador.
+
+    Devuelve (tabla, notas). La ruta del contrato siempre tiene prioridad.
+    """
+    if entrada.ruta.exists():
+        return pd.read_csv(entrada.ruta, dtype={"provincia_id": "string"}), []
+
+    adaptador = ADAPTADORES.get(entrada.codigo)
+    if adaptador is None or not adaptador.ruta.exists():
+        return None, []
+
+    original = pd.read_csv(adaptador.ruta, dtype={"provincia_id": "string"})
+    adaptado, notas = adaptador.funcion(original)
+    return adaptado, [f"Leída con adaptador desde {adaptador.archivo} ({adaptador.descripcion})."] + notas
 
 
 def _a_booleano(serie: pd.Series) -> tuple[pd.Series, pd.Series]:
@@ -588,13 +660,15 @@ def construir_panel(
     resultados, preparados = [], []
 
     for entrada in entradas:
-        tabla = (
-            datos.get(entrada.codigo) if datos is not None else leer_entrega(entrada)
-        )
+        if datos is not None:
+            tabla, notas = datos.get(entrada.codigo), []
+        else:
+            tabla, notas = leer_entrega(entrada)
         if tabla is None:
             resultado = ResultadoValidacion(entrada, "no_entregada")
         else:
             resultado = validar_entrega(tabla, entrada, catalogo)
+        resultado.notas = notas + resultado.notas
         resultados.append(resultado)
 
         if resultado.datos is not None:

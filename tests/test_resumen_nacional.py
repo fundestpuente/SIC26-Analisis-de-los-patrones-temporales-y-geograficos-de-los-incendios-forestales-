@@ -245,3 +245,26 @@ def test_generar_productos_guarda_duplicados(tmp_path, catalogo):
     pc.generar_productos(raiz=tmp_path, datos={"E5": entrega}, umbral=None)
     duplicados = pd.read_csv(tmp_path / "reports/integracion/duplicados/E5.csv")
     assert len(duplicados) == 2
+
+
+def test_clima_anual_pondera_por_area_observable(catalogo):
+    """Un mes con menos superficie observada pesa menos en el promedio anual."""
+    clima = pc.crear_malla(catalogo).assign(
+        temperatura_media_c=20.0,
+        humedad_relativa_pct=80.0,
+        viento_velocidad_ms=2.0,
+        area_observable_km2=100.0,
+        porcentaje_area_observable=100.0,
+        estado_observacion="completo",
+        fuente="ERA5-Land",
+        version="",
+    )
+    # Enero 2017 (31 días): 10 °C pero con la mitad de área observada.
+    enero = clima["anio"].eq(2017) & clima["mes"].eq(1)
+    clima.loc[enero, ["temperatura_media_c", "area_observable_km2"]] = [10.0, 50.0]
+    mensual = rn.resumen_mensual(panel_con(catalogo, E4=clima), catalogo, umbral=None)
+    anual = rn.resumen_anual(mensual, umbral=None).set_index("anio")
+    peso_enero = 31 * 50
+    peso_resto = (365 - 31) * 100
+    esperado = (10 * peso_enero + 20 * peso_resto) / (peso_enero + peso_resto)
+    assert anual.loc[2017, "temperatura_media_c"] == pytest.approx(esperado)
