@@ -1,0 +1,7 @@
+{
+  "archivo": "data/limites_provincias.geojson",
+  "sha256": "8b0083c7f7ba221600dfa13c5e2cb75ac25c697ead5bf5f16f0a6b1434d358d7",
+  "procedencia": "Límite geoBoundaries reutilizado de la entrega existente del proyecto",
+  "metadatos": "data/limites_fuente.json",
+  "nota": "shapeISO repetido en dos provincias; identificador por shapeID cuando no hay provincia_id compartido."
+}
