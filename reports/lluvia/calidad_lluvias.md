@@ -1,0 +1,2 @@
+# Informe de calidad — estado previo a la ejecución
+Pendientes: catálogo y límites provinciales acordados, exportaciones CHIRPS, validación de cobertura, revisión de antecedentes y comprobación real de los 2.880 registros provinciales y 120 nacionales. No hay resultados reales todavía. Este archivo será actualizado por rainfall.py al ejecutar el procesamiento. Revisar manualmente las fechas de descarga y los cambios de año.
